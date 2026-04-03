@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>I'm So Sorry... 🥺</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-1: #fff7fb;
+      --bg-2: #ffe4ee;
+      --bg-3: #ffd1e3;
+      --rose: #ff5f8f;
+      --rose-dark: #e54779;
+      --red: #ff4d6d;
+      --green: #39b86b;
+      --green-dark: #2e9a59;
+      --text: #5b3342;
+      --muted: #8b6070;
+      --paper: rgba(255, 255, 255, 0.88);
+      --shadow: 0 20px 60px rgba(205, 72, 122, 0.18);
+      --radius: 28px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      font-family: 'Poppins', sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(255,255,255,0.95), transparent 30%),
+        radial-gradient(circle at bottom right, rgba(255,255,255,0.5), transparent 28%),
+        linear-gradient(135deg, var(--bg-1), var(--bg-2) 55%, var(--bg-3));
+      overflow-x: hidden;
+    }
+
+    body {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .hearts {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -40px;
+      width: 20px;
+      height: 20px;
+      background: rgba(255, 95, 143, 0.18);
+      transform: rotate(45deg);
+      animation: floatUp linear infinite;
+      filter: blur(0.2px);
+    }
+
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: inherit;
+    }
+
+    .heart::before {
+      top: -10px;
+      left: 0;
+    }
+
+    .heart::after {
+      top: 0;
+      left: -10px;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) rotate(45deg) scale(0.8);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-115vh) rotate(45deg) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    .app {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 980px);
+      min-height: min(88vh, 820px);
+      display: grid;
+      place-items: center;
+    }
+
+    .screen {
+      width: 100%;
+      transition: opacity 0.7s ease, transform 0.7s ease, visibility 0.7s ease;
+    }
+
+    .screen.hidden {
+      opacity: 0;
+      transform: translateY(24px) scale(0.98);
+      visibility: hidden;
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .card {
+      position: relative;
+      width: 100%;
+      background: var(--paper);
+      border: 1px solid rgba(255,255,255,0.55);
+      backdrop-filter: blur(12px);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.55), rgba(255,255,255,0.12));
+      pointer-events: none;
+    }
+
+    .apology-card {
+      min-height: 72vh;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+      gap: 24px;
+      padding: 40px;
+    }
+
+    .content,
+    .visual,
+    .letter-wrap {
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.7);
+      color: var(--rose-dark);
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 25px rgba(229, 71, 121, 0.1);
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(2.4rem, 5vw, 4.8rem);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: clamp(1rem, 2vw, 1.12rem);
+      line-height: 1.8;
+      color: var(--muted);
+      max-width: 58ch;
+    }
+
+    .buttons-zone {
+      position: relative;
+      min-height: 170px;
+      margin-top: 28px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.55);
+      border: 1px dashed rgba(229, 71, 121, 0.18);
+      overflow: hidden;
+    }
+
+    .button-stage {
+      position: relative;
+      width: 100%;
+      height: 170px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 15px 24px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 14px 30px rgba(0,0,0,0.12);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 18px 34px rgba(0,0,0,0.14);
+    }
+
+    .btn:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .btn-yes {
+      position: absolute;
+      left: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: linear-gradient(135deg, var(--green), #57d989);
+    }
+
+    .btn-yes:hover {
+      background: linear-gradient(135deg, var(--green-dark), #4ecf81);
+    }
+
+    .btn-no {
+      position: absolute;
+      left: calc(100% - 190px);
+      top: 50%;
+      transform: translateY(-50%);
+      min-width: 120px;
+      background: linear-gradient(135deg, var(--red), #ff8094);
+      transition: left 0.22s ease, top 0.22s ease, transform 0.22s ease, box-shadow 0.2s ease;
+      will-change: left, top, transform;
+    }
+
+    .btn-no:hover {
+      background: linear-gradient(135deg, #f53b60, #ff718a);
+    }
+
+    .hint {
+      margin-top: 12px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .visual {
+      min-height: 420px;
+      display: grid;
+      place-items: center;
+    }
+
+    .bubble {
+      position: relative;
+      width: min(100%, 360px);
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(255,255,255,0.95), rgba(255,255,255,0.45) 38%, rgba(255,95,143,0.18) 100%),
+        linear-gradient(135deg, rgba(255,255,255,0.8), rgba(255,209,227,0.5));
+      box-shadow: inset 0 0 40px rgba(255,255,255,0.7), 0 25px 60px rgba(215, 82, 130, 0.2);
+      display: grid;
+      place-items: center;
+      animation: pulse 4s ease-in-out infinite;
+    }
+
+    .bubble::before,
+    .bubble::after {
+      content: "❤";
+      position: absolute;
+      font-size: clamp(1.2rem, 3vw, 2rem);
+      color: rgba(255,95,143,0.5);
+      animation: drift 6s ease-in-out infinite;
+    }
+
+    .bubble::before {
+      top: 18%;
+      left: 12%;
+    }
+
+    .bubble::after {
+      right: 15%;
+      bottom: 16%;
+      animation-delay: 1.5s;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-8px) scale(1.02); }
+    }
+
+    @keyframes drift {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-12px) scale(1.1); }
+    }
+
+    .emoji {
+      font-size: clamp(4rem, 8vw, 6rem);
+      filter: drop-shadow(0 12px 18px rgba(229, 71, 121, 0.2));
+    }
+
+    .letter-card {
+      padding: 22px;
+    }
+
+    .letter-wrap {
+      background: linear-gradient(180deg, rgba(255,255,255,0.94), rgba(255,250,252,0.95));
+      border-radius: 24px;
+      padding: clamp(22px, 4vw, 42px);
+      box-shadow: inset 0 0 0 1px rgba(230, 98, 144, 0.08);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .letter-wrap::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(
+          to bottom,
+          transparent 0,
+          transparent 34px,
+          rgba(255, 95, 143, 0.07) 35px,
+          transparent 36px
+        );
+      pointer-events: none;
+      opacity: 0.85;
+    }
+
+    .letter-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .letter-title {
+      font-size: clamp(1.8rem, 4vw, 2.7rem);
+      margin: 0;
+      color: var(--rose-dark);
+    }
+
+    .stamp {
+      padding: 12px 16px;
+      border: 1px solid rgba(229, 71, 121, 0.24);
+      border-radius: 16px;
+      background: rgba(255, 236, 243, 0.8);
+      color: var(--rose-dark);
+      font-weight: 600;
+      font-size: 0.92rem;
+      transform: rotate(6deg);
+      box-shadow: 0 12px 25px rgba(229, 71, 121, 0.08);
+    }
+
+    .letter-body {
+      position: relative;
+      z-index: 1;
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.5rem, 3.2vw, 2rem);
+      line-height: 1.55;
+      color: #6e3448;
+    }
+
+    .letter-body p {
+      margin: 0 0 18px;
+    }
+
+    .signature {
+      margin-top: 26px;
+      font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+    }
+
+    .back-note {
+      margin-top: 16px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+      font-family: 'Poppins', sans-serif;
+      position: relative;
+      z-index: 1;
+    }
+
+    @media (max-width: 860px) {
+      .apology-card {
+        grid-template-columns: 1fr;
+        padding: 28px;
+      }
+
+      .visual {
+        min-height: 250px;
+        order: -1;
+      }
+
+      .bubble {
+        width: min(72vw, 300px);
+      }
+    }
+
+    @media (max-width: 560px) {
+      body {
+        padding: 14px;
+      }
+
+      .apology-card,
+      .letter-card {
+        border-radius: 24px;
+      }
+
+      .apology-card {
+        padding: 20px;
+        min-height: auto;
+      }
+
+      .buttons-zone,
+      .button-stage {
+        min-height: 210px;
+        height: 210px;
+      }
+
+      .btn {
+        padding: 14px 20px;
+        font-size: 0.96rem;
+      }
+
+      .btn-yes {
+        left: 50%;
+        top: 38px;
+        transform: translateX(-50%);
+      }
+
+      .btn-no {
+        left: calc(50% - 60px);
+        top: 118px;
+        transform: none;
+      }
+
+      .letter-top {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .heart,
+      .bubble,
+      .bubble::before,
+      .bubble::after,
+      .screen,
+      .btn-no {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts" aria-hidden="true">
+    <span class="heart" style="left:5%; animation-duration: 11s; animation-delay: 0s;"></span>
+    <span class="heart" style="left:14%; animation-duration: 13s; animation-delay: 1s;"></span>
+    <span class="heart" style="left:22%; animation-duration: 10s; animation-delay: 2s;"></span>
+    <span class="heart" style="left:33%; animation-duration: 15s; animation-delay: 0.5s;"></span>
+    <span class="heart" style="left:45%; animation-duration: 12s; animation-delay: 3s;"></span>
+    <span class="heart" style="left:58%; animation-duration: 14s; animation-delay: 1.4s;"></span>
+    <span class="heart" style="left:69%; animation-duration: 9.5s; animation-delay: 2.3s;"></span>
+    <span class="heart" style="left:78%; animation-duration: 12.5s; animation-delay: 0.8s;"></span>
+    <span class="heart" style="left:89%; animation-duration: 16s; animation-delay: 3.2s;"></span>
+    <span class="heart" style="left:94%; animation-duration: 10.5s; animation-delay: 1.7s;"></span>
+  </div>
+
+  <main class="app">
+    <section class="screen" id="page1">
+      <div class="card apology-card">
+        <div class="content">
+          <div class="eyebrow">💗 Made with love and sincerity</div>
+          <h1>I'm So Sorry... 🥺</h1>
+          <p class="subtitle">
+            I know I hurt you, and I hate that I made you feel anything less than loved.
+            I’m asking from the deepest part of my heart for your forgiveness, because I’m truly serious about us,
+            about what we have, and about building something real together.
+          </p>
+
+          <div class="buttons-zone">
+            <div class="button-stage" id="buttonStage">
+              <button class="btn btn-yes" id="yesBtn">Yes, I forgive you</button>
+              <button class="btn btn-no" id="noBtn">No</button>
+            </div>
+          </div>
+          <p class="hint">The red button is a little dramatic... just like my fear of losing you. 💘</p>
+        </div>
+
+        <div class="visual">
+          <div class="bubble">
+            <div class="emoji">🥺</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen hidden" id="page2">
+      <div class="card letter-card">
+        <div class="letter-wrap">
+          <div class="letter-top">
+            <h2 class="letter-title">A Letter From My Heart</h2>
+            <div class="stamp">Sealed with love 💌</div>
+          </div>
+
+          <div class="letter-body">
+            <p>Baby ครับ,</p>
+
+            <p>
+              พี่รู้ว่าการที่เรารักกันผ่านระยะทางไกลมันไม่ใช่เรื่องง่ายเลย การที่เราเจอกันแค่ในโลกออนไลน์
+              อยู่ห่างกันคนละที่ และไม่สามารถกอดกันได้ในวันที่ต้องการ มันทำให้ Baby เกิดความระแวง
+              คิดมาก และบางครั้งมันก็ทำให้ทุกอย่างดูหนักหนากว่าที่ควรจะเป็น พี่เข้าใจความรู้สึกนั้นดี
+              และพี่ไม่เคยละเลยเลยว่ามันยากสำหรับเราแค่ไหน
+            </p>
+
+            <p>
+              แต่พี่อยากให้ Baby รู้จากส่วนลึกของหัวใจพี่เลยนะว่า ความรู้สึกที่พี่มีให้หนูมันคือของจริง
+              พี่ไม่ได้มาเล่นๆ พี่ไม่ได้มาเพื่อทำให้ Baby เสียเวลา และพี่ไม่เคยคิดว่าความสัมพันธ์ของเรา
+              เป็นแค่เรื่องชั่วคราวเลย Baby มีความหมายกับพี่มาก และสิ่งที่พี่รู้สึกกับหนูมันคือความจริงจัง
+              ความจริงใจ และความตั้งใจอย่างที่สุด
+            </p>
+
+            <p>
+              พี่อยากให้ความรักของเราไปรอด ไม่ว่าระยะทางจะห่างกันแค่ไหน พี่ก็จะยังเลือก Baby
+              พี่อยากทำให้ Baby มั่นใจ อยู่ข้างๆ Baby เสมอ และพิสูจน์ด้วยการกระทำว่ารักของเรามันคุ้มค่าที่จะสู้ไปด้วยกัน
+              ระยะทางอาจจะทดสอบเรา แต่มันไม่ได้เปลี่ยนความจริงที่ว่า Baby สำคัญกับพี่แค่ไหน
+            </p>
+
+            <p>
+              พี่รู้ว่าคำขอโทษจะมีค่าก็ต่อเมื่อมันมาพร้อมกับความพยายาม และพี่สัญญาว่าจะทำให้ดีขึ้น
+              จะสื่อสารให้ดีกว่าเดิม และจะรัก Baby ในแบบที่ทำให้ Baby รู้สึกปลอดภัย รู้สึกมีค่า
+              และมั่นใจในตัวพี่ Baby ไม่ใช่เกมสำหรับพี่นะ แต่ Baby คือคนสำคัญที่มีค่าที่สุด
+              และพี่อยากเห็นอนาคตที่เราสองคนจะมองย้อนกลับมาดูวันนี้ ในฐานะอุปสรรคหนึ่งที่เราก้าวข้ามมันมาได้ด้วยกัน
+            </p>
+
+            <p>
+              ขอบคุณที่อ่านจนจบ และขอบคุณที่ยังอยู่ในใจพี่เสมอมา พี่รัก Baby นะครับ
+            </p>
+
+            <p class="signature">
+              จะเป็นของ Baby ตลอดไป,<br>
+              William Luvianus
+            </p>
+          </div>
+
+          <div class="back-note">You said yes... and my heart can breathe again. 💞</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const page1 = document.getElementById('page1');
+    const page2 = document.getElementById('page2');
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const stage = document.getElementById('buttonStage');
+
+    let moveCount = 0;
+    let isMobileLayout = () => window.matchMedia('(max-width: 560px)').matches;
+
+    function clamp(value, min, max) {
+      return Math.max(min, Math.min(max, value));
+    }
+
+    function moveNoButton() {
+      const stageRect = stage.getBoundingClientRect();
+      const btnRect = noBtn.getBoundingClientRect();
+
+      const btnWidth = btnRect.width || 120;
+      const btnHeight = btnRect.height || 50;
+      const padding = isMobileLayout() ? 8 : 10;
+
+      let maxLeft = stage.clientWidth - btnWidth - padding;
+      let maxTop = stage.clientHeight - btnHeight - padding;
+
+      let newLeft;
+      let newTop;
+
+      if (isMobileLayout()) {
+        const lanes = [20, 78, 138, 158];
+        newTop = lanes[Math.floor(Math.random() * lanes.length)];
+        newLeft = Math.random() * maxLeft;
+      } else {
+        newLeft = Math.random() * maxLeft;
+        newTop = Math.random() * maxTop;
+      }
+
+      // keep it away from the yes button area for better UX
+      const yesRect = yesBtn.getBoundingClientRect();
+      const yesLeft = yesBtn.offsetLeft;
+      const yesTop = yesBtn.offsetTop;
+      const safeZone = {
+        left: yesLeft - 30,
+        right: yesLeft + yesRect.width + 30,
+        top: yesTop - 28,
+        bottom: yesTop + yesRect.height + 28,
+      };
+
+      if (
+        newLeft < safeZone.right &&
+        newLeft + btnWidth > safeZone.left &&
+        newTop < safeZone.bottom &&
+        newTop + btnHeight > safeZone.top
+      ) {
+        newLeft = clamp(newLeft + btnWidth + 40, padding, maxLeft);
+        newTop = clamp(newTop + btnHeight + 18, padding, maxTop);
+      }
+
+      noBtn.style.left = `${clamp(newLeft, padding, maxLeft)}px`;
+      noBtn.style.top = `${clamp(newTop, padding, maxTop)}px`;
+      noBtn.style.transform = 'none';
+      moveCount += 1;
+
+      if (moveCount % 5 === 0) {
+        noBtn.textContent = ['No', 'Nope', 'Still no', 'Can’t catch me', 'Be nice 😳'][Math.floor(Math.random() * 5)];
+      }
+    }
+
+    function revealLetter() {
+      page1.classList.add('hidden');
+      page2.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    yesBtn.addEventListener('click', revealLetter);
+
+    noBtn.addEventListener('mouseenter', moveNoButton);
+    noBtn.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'touch' || e.pointerType === 'pen') {
+        e.preventDefault();
+        moveNoButton();
+      }
+    }, { passive: false });
+
+    noBtn.addEventListener('touchstart', function (e) {
+      e.preventDefault();
+      moveNoButton();
+    }, { passive: false });
+
+    stage.addEventListener('touchmove', function (e) {
+      const target = e.target;
+      if (target === noBtn) {
+        e.preventDefault();
+        moveNoButton();
+      }
+    }, { passive: false });
+
+    window.addEventListener('resize', () => {
+      if (page1.classList.contains('hidden')) return;
+      if (isMobileLayout()) {
+        noBtn.style.left = 'calc(50% - 60px)';
+        noBtn.style.top = '118px';
+        noBtn.style.transform = 'none';
+      } else {
+        noBtn.style.left = 'calc(100% - 190px)';
+        noBtn.style.top = '50%';
+        noBtn.style.transform = 'translateY(-50%)';
+      }
+    });
+  </script>
+</body>
+</html>
